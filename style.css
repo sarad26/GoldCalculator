@@ -1,0 +1,224 @@
+:root {
+    --gold:       #C8960C;
+    --gold-light: #F5D98B;
+    --gold-pale:  #FDF6DC;
+    --green:      #2E6B4F;
+    --green-light:#EAF5EE;
+    --blue:       #1E4A72;
+    --blue-light: #EAF1FA;
+    --orange:     #B85C00;
+    --orange-light:#FFF0E0;
+    --bg:         #F7F3EC;
+    --card:       #FFFFFF;
+    --text:       #1A1208;
+    --muted:      #7A6E5A;
+    --border:     #E8DFC8;
+    --radius:     14px;
+    --shadow:     0 4px 24px rgba(0,0,0,.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    background-image:
+      radial-gradient(ellipse at 10% 10%, rgba(200,150,12,.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 90%, rgba(46,107,79,.06) 0%, transparent 60%);
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold) 0%, #E8B800 100%);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    box-shadow: 0 6px 24px rgba(200,150,12,.35);
+    letter-spacing: .02em;
+  }
+  .header-badge::before { content: "✦"; font-size: 1rem; opacity: .85; }
+  .header-badge::after  { content: "✦"; font-size: 1rem; opacity: .85; }
+
+  /* ── Layout ── */
+  .calc-wrapper {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── Section cards ── */
+  .section {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+  }
+  .section-header .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: .75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Section colour themes */
+  .s-gold  .section-header { background: var(--gold-pale);   color: var(--gold);   border-bottom: 1.5px solid #EDD98A; }
+  .s-gold  .section-header .num { background: var(--gold);   color: #fff; }
+  .s-green .section-header { background: var(--green-light); color: var(--green);  border-bottom: 1.5px solid #B8DEC8; }
+  .s-green .section-header .num { background: var(--green);  color: #fff; }
+  .s-blue  .section-header { background: var(--blue-light);  color: var(--blue);   border-bottom: 1.5px solid #B0CCE8; }
+  .s-blue  .section-header .num { background: var(--blue);   color: #fff; }
+  .s-orange.section-header { background: var(--orange-light);color: var(--orange); border-bottom: 1.5px solid #F0C090; }
+  .s-orange .section-header .num { background: var(--orange);color: #fff; }
+
+  /* ── Rows ── */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 11px 18px;
+    border-bottom: 1px solid #F2EDE0;
+    gap: 12px;
+  }
+  .row:last-child { border-bottom: none; }
+
+  .row label {
+    font-size: .88rem;
+    color: var(--muted);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  /* editable inputs */
+  .row input[type="number"], .row input[type="text"] {
+    width: 160px;
+    text-align: right;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--text);
+    background: #FDFAF3;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .row input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200,150,12,.12);
+  }
+
+  /* computed value display */
+  .val {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+    min-width: 140px;
+  }
+  .val.muted { font-weight: 400; color: var(--muted); }
+
+  /* ── Total Summary ── */
+  .total-section {
+    background: linear-gradient(135deg, var(--green) 0%, #1E5038 100%);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(46,107,79,.30);
+    overflow: hidden;
+  }
+  .total-header {
+    text-align: center;
+    padding: 14px 18px 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .05em;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .total-amount {
+    text-align: center;
+    padding: 22px 18px 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.1;
+    letter-spacing: .01em;
+  }
+  .total-label {
+    text-align: center;
+    padding: 0 18px 20px;
+    font-size: .8rem;
+    color: rgba(255,255,255,.6);
+    font-weight: 300;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── Breakdown chips ── */
+  .breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 18px 18px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    justify-content: center;
+  }
+  .chip {
+    background: rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: .75rem;
+    color: rgba(255,255,255,.85);
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .chip span { color: var(--gold-light); font-weight: 600; }
+
+  /* ── Hint ── */
+  .hint {
+    text-align: center;
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: -8px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 400px) {
+    .row input[type="number"] { width: 130px; }
+    .val { min-width: 110px; }
+    .total-amount { font-size: 1.75rem; }
+  }
